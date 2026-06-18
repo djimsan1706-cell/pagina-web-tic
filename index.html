@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento HTML5 -->
+<html lang="es">
+<!-- Elemento raíz del documento; lang="es" indica que el idioma es español -->
+
+<head>
+    <!-- Sección de metadatos del documento, no visible en pantalla -->
+    <meta charset="UTF-8">
+    <!-- Define la codificación de caracteres a UTF-8 para soporte de acentos y símbolos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Hace la página responsive: ajusta el ancho al dispositivo y escala inicial 1:1 -->
+    <meta name="description" content="NexoForo — Comunidad de intercambio de conocimiento y recursos">
+    <!-- Descripción para buscadores y redes sociales -->
+    <title>NexoForo — Comunidad</title>
+    <!-- Título que aparece en la pestaña del navegador -->
+    <!-- Google Fonts: carga las tres tipografías del sistema de diseño -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Preconecta con el servidor de Google Fonts para acelerar la carga -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Preconecta con el servidor de archivos de fuentes con CORS habilitado -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Importa Space Grotesk (display), Inter (cuerpo) y JetBrains Mono (etiquetas) -->
+    <!-- Iconos de Lucide (biblioteca SVG ligera) -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <!-- Carga la biblioteca de iconos Lucide para usar íconos SVG modernos -->
+    <!-- Hoja de estilos externa — ÚNICO lugar donde reside todo el CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Enlaza el archivo styles.css externo; ningún estilo va en el HTML -->
+</head>
+
+<body>
+    <!-- Cuerpo del documento: todo el contenido visible está aquí -->
+    <!-- ============================================================ -->
+    <!-- CAPA DE OVERLAY: oscurece el fondo al abrir modales/drawers  -->
+    <!-- ============================================================ -->
+    <div class="overlay" id="overlay">
+        <!-- Div semitransparente que cubre la página cuando se abre un panel lateral o modal -->
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PANEL LATERAL DE NOTIFICACIONES                              -->
+    <!-- ============================================================ -->
+    <aside class="notifications-drawer" id="notificationsDrawer">
+        <!-- Aside: contenido complementario — drawer de notificaciones, oculto por defecto -->
+        <div class="drawer-header">
+            <!-- Cabecera interna del drawer con título y botón de cierre -->
+            <h3 class="drawer-title">Notificaciones</h3>
+            <!-- Título del panel de notificaciones -->
+            <button class="drawer-close" id="closeNotifications" aria-label="Cerrar notificaciones">
+                <!-- Botón para cerrar el drawer; aria-label para accesibilidad -->
+                <i data-lucide="x"></i>
+                <!-- Ícono X de Lucide para indicar cierre -->
+            </button>
+        </div>
+        <!-- Fin drawer-header -->
+        <ul class="notifications-list">
+            <!-- Lista desordenada de notificaciones individuales -->
+            <li class="notification-item notification-item--unread">
+                <!-- Elemento de notificación; clase --unread indica que no fue leída -->
+                <div class="notification-avatar notification-avatar--blue">JM</div>
+                <!-- Avatar con iniciales del usuario que generó la notificación -->
+                <div class="notification-body">
+                    <!-- Contenedor del texto de la notificación -->
+                    <p class="notification-text"><strong>Juan M.</strong> comentó en tu hilo <em>"¿Cómo aprender Rust en 2025?"</em></p>
+                    <!-- Texto descriptivo de la notificación con usuario y hilo referenciado -->
+                    <span class="notification-time">Hace 5 min</span>
+                    <!-- Tiempo relativo de la notificación -->
+                </div>
+            </li>
+            <!-- Fin notification-item -->
+            <li class="notification-item notification-item--unread">
+                <!-- Segunda notificación no leída -->
+                <div class="notification-avatar notification-avatar--amber">SR</div>
+                <!-- Avatar con acento ámbar para diferenciar visualmente -->
+                <div class="notification-body">
+                    <p class="notification-text"><strong>Sara R.</strong> dio <em>Me gusta</em> a tu respuesta</p>
+                    <!-- Notificación de like recibido -->
+                    <span class="notification-time">Hace 23 min</span>
+                </div>
+            </li>
+            <li class="notification-item">
+                <!-- Notificación ya leída (sin clase --unread) -->
+                <div class="notification-avatar notification-avatar--green">AL</div>
+                <!-- Avatar con acento verde -->
+                <div class="notification-body">
+                    <p class="notification-text"><strong>Ana L.</strong> te mencionó en <em>"Recursos de diseño gratuitos"</em></p>
+                    <span class="notification-time">Hace 2 h</span>
+                </div>
+            </li>
+            <li class="notification-item">
+                <!-- Cuarta notificación leída -->
+                <div class="notification-avatar notification-avatar--blue">MP</div>
+                <div class="notification-body">
+                    <p class="notification-text"><strong>Moderador</strong> destacó tu publicación</p>
+                    <span class="notification-time">Ayer</span>
+                </div>
+            </li>
+        </ul>
+        <!-- Fin notifications-list -->
+    </aside>
+    <!-- Fin notifications-drawer -->
+    <!-- ============================================================ -->
+    <!-- MODAL: NUEVA PUBLICACIÓN                                     -->
+    <!-- ============================================================ -->
+    <div class="modal-backdrop" id="newPostModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <!-- Fondo oscuro del modal; role="dialog" y aria para accesibilidad -->
+        <div class="modal">
+            <!-- Contenedor blanco/oscuro del modal con el formulario -->
+            <div class="modal-header">
+                <!-- Cabecera del modal con título y botón cerrar -->
+                <h2 class="modal-title" id="modalTitle">Nueva Publicación</h2>
+                <!-- Título del modal, referenciado por aria-labelledby -->
+                <button class="modal-close" id="closeModal" aria-label="Cerrar modal">
+                    <!-- Botón de cierre del modal -->
+                    <i data-lucide="x"></i>
+                    <!-- Ícono de cierre -->
+                </button>
+            </div>
+            <!-- Fin modal-header -->
+            <div class="modal-body">
+                <!-- Cuerpo del modal: contiene el formulario de nueva publicación -->
+                <div class="form-group">
+                    <!-- Grupo de campo: label + input agrupados verticalmente -->
+                    <label class="form-label" for="postTitle">Título</label>
+                    <!-- Etiqueta asociada al input mediante for/id -->
+                    <input class="form-input" type="text" id="postTitle" placeholder="¿Sobre qué quieres hablar?" maxlength="120">
+                    <!-- Campo de texto para el título; maxlength limita a 120 caracteres -->
+                </div>
+                <div class="form-group">
+                    <!-- Segundo grupo: selección de categoría -->
+                    <label class="form-label" for="postCategory">Categoría</label>
+                    <!-- Etiqueta del selector de categoría -->
+                    <select class="form-input form-select" id="postCategory">
+                        <!-- Selector desplegable de categorías -->
+                        <option value="">— Elige una categoría —</option>
+                        <!-- Opción por defecto vacía -->
+                        <option value="tecnologia">💻 Tecnología</option>
+                        <!-- Opción tecnología con emoji decorativo -->
+                        <option value="diseño">🎨 Diseño</option>
+                        <!-- Opción diseño -->
+                        <option value="programacion">⚙️ Programación</option>
+                        <!-- Opción programación -->
+                        <option value="recursos">📦 Recursos</option>
+                        <!-- Opción recursos -->
+                        <option value="debate">🔥 Debate</option>
+                        <!-- Opción debate -->
+                        <option value="general">💬 General</option>
+                        <!-- Opción general -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <!-- Tercer grupo: etiquetas/tags -->
+                    <label class="form-label" for="postTags">Etiquetas <span class="form-hint">(separadas por coma)</span></label>
+                    <!-- Etiqueta con pista extra en span -->
+                    <input class="form-input" type="text" id="postTags" placeholder="ej: javascript, tutorial, principiantes">
+                    <!-- Campo para escribir etiquetas separadas por coma -->
+                </div>
+                <div class="form-group">
+                    <!-- Cuarto grupo: contenido del post -->
+                    <label class="form-label" for="postContent">Contenido</label>
+                    <!-- Etiqueta del área de texto -->
+                    <textarea class="form-input form-textarea" id="postContent" placeholder="Escribe tu publicación... Puedes usar Markdown básico" rows="6"></textarea>
+                    <!-- Área de texto multilínea para el contenido del hilo -->
+                </div>
+                <div class="form-group">
+                    <!-- Quinto grupo: adjuntar archivo -->
+                    <label class="form-label">Adjuntar recurso <span class="form-hint">(opcional)</span></label>
+                    <!-- Etiqueta para zona de adjunto -->
+                    <div class="file-drop-zone" id="fileDropZone">
+                        <!-- Zona de arrastrar y soltar archivos con estilo visual -->
+                        <i data-lucide="upload-cloud"></i>
+                        <!-- Ícono de subida en la nube -->
+                        <p class="file-drop-text">Arrastra un archivo o <span class="file-drop-link">haz clic para seleccionar</span></p>
+                        <!-- Instrucción de la zona de drop -->
+                        <p class="file-drop-hint">PDF, imagen o ZIP — máx. 10 MB</p>
+                        <!-- Tipos y tamaño máximo permitidos -->
+                        <input type="file" id="fileInput" class="file-input-hidden" accept=".pdf,.zip,.jpg,.jpeg,.png,.gif">
+                        <!-- Input real de archivo, oculto visualmente pero funcional -->
+                    </div>
+                </div>
+            </div>
+            <!-- Fin modal-body -->
+            <div class="modal-footer">
+                <!-- Pie del modal con botones de acción -->
+                <button class="btn btn--ghost" id="cancelPost">Cancelar</button>
+                <!-- Botón fantasma para cancelar y cerrar sin publicar -->
+                <button class="btn btn--primary" id="submitPost">
+                    <!-- Botón principal para enviar la publicación -->
+                    <i data-lucide="send"></i>
+                    <!-- Ícono de enviar -->
+                    Publicar
+                </button>
+            </div>
+            <!-- Fin modal-footer -->
+        </div>
+        <!-- Fin modal -->
+    </div>
+    <!-- Fin modal-backdrop -->
+    <!-- ============================================================ -->
+    <!-- MODAL: VER HILO INDIVIDUAL                                   -->
+    <!-- ============================================================ -->
+    <div class="modal-backdrop" id="threadModal" role="dialog" aria-modal="true" aria-labelledby="threadModalTitle">
+        <!-- Modal para visualizar un hilo completo con sus comentarios -->
+        <div class="modal modal--wide">
+            <!-- Modal más ancho para mostrar contenido del hilo -->
+            <div class="modal-header">
+                <!-- Cabecera del modal de hilo -->
+                <h2 class="modal-title" id="threadModalTitle">Título del hilo</h2>
+                <!-- Título dinámico del hilo seleccionado -->
+                <button class="modal-close" id="closeThreadModal" aria-label="Cerrar hilo">
+                    <!-- Botón para cerrar el modal del hilo -->
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="threadModalBody">
+                <!-- Cuerpo dinámico del modal: se rellena con JS con el contenido del hilo -->
+            </div>
+            <!-- Fin modal-body del hilo -->
+            <div class="modal-footer">
+                <!-- Pie del modal con campo de nuevo comentario -->
+                <div class="comment-compose">
+                    <!-- Contenedor del compositor de comentario inline -->
+                    <input class="form-input" type="text" id="newCommentInput" placeholder="Escribe un comentario...">
+                    <!-- Input de texto para el nuevo comentario -->
+                    <button class="btn btn--primary btn--sm" id="submitComment">
+                        <!-- Botón compacto para enviar el comentario -->
+                        <i data-lucide="send"></i>
+                        <!-- Ícono de enviar -->
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fin threadModal -->
+    <!-- ============================================================ -->
+    <!-- VISTA: SUBPÁGINA DE CATEGORÍA                                -->
+    <!-- ============================================================ -->
+    <div class="page-view" id="categoryView">
+        <!-- Vista de subpágina de categoría; se activa dinámicamente -->
+        <div class="page-view-inner">
+            <!-- Contenedor interno con padding y ancho máximo -->
+            <button class="back-btn" id="backFromCategory">
+                <!-- Botón para volver a la página principal -->
+                <i data-lucide="arrow-left"></i>
+                <!-- Ícono de flecha izquierda -->
+                Volver al foro
+            </button>
+            <div class="category-hero" id="categoryHero">
+                <!-- Bloque hero de la categoría con nombre e ícono -->
+            </div>
+            <div class="posts-grid" id="categoryPostsGrid">
+                <!-- Grid de tarjetas de publicaciones filtradas por categoría -->
+            </div>
+        </div>
+    </div>
+    <!-- Fin categoryView -->
+    <!-- ============================================================ -->
+    <!-- VISTA: SUBPÁGINA DE PERFIL DE USUARIO                       -->
+    <!-- ============================================================ -->
+    <div class="page-view" id="profileView">
+        <!-- Vista de perfil de usuario; se activa al hacer clic en un avatar/nombre -->
+        <div class="page-view-inner">
+            <!-- Contenedor interno de la vista de perfil -->
+            <button class="back-btn" id="backFromProfile">
+                <!-- Botón volver al foro desde perfil -->
+                <i data-lucide="arrow-left"></i>
+                Volver al foro
+            </button>
+            <div class="profile-card" id="profileCard">
+                <!-- Tarjeta de perfil con avatar, nombre y estadísticas -->
+            </div>
+            <h3 class="section-subtitle">Publicaciones del usuario</h3>
+            <!-- Subtítulo de la sección de posts del usuario -->
+            <div class="posts-grid" id="profilePostsGrid">
+                <!-- Grid de publicaciones filtradas por autor -->
+            </div>
+        </div>
+    </div>
+    <!-- Fin profileView -->
+    <!-- ============================================================ -->
+    <!-- VISTA: SUBPÁGINA DE RESULTADOS DE BÚSQUEDA                  -->
+    <!-- ============================================================ -->
+    <div class="page-view" id="searchView">
+        <!-- Vista de resultados de búsqueda; se activa al buscar -->
+        <div class="page-view-inner">
+            <!-- Contenedor interno de la vista de búsqueda -->
+            <button class="back-btn" id="backFromSearch">
+                <!-- Botón para volver al foro desde resultados -->
+                <i data-lucide="arrow-left"></i>
+                Volver al foro
+            </button>
+            <div class="search-results-header" id="searchResultsHeader">
+                <!-- Cabecera de resultados con query y cantidad encontrada -->
+            </div>
+            <div class="posts-grid" id="searchPostsGrid">
+                <!-- Grid de tarjetas que coinciden con la búsqueda -->
+            </div>
+        </div>
+    </div>
+    <!-- Fin searchView -->
+    <!-- ============================================================ -->
+    <!-- PÁGINA PRINCIPAL (vista por defecto)                         -->
+    <!-- ============================================================ -->
+    <div id="mainApp">
+        <!-- Contenedor raíz de la aplicación principal -->
+        <!-- HEADER: barra de navegación principal sticky -->
+        <header class="header" id="mainHeader">
+            <!-- Cabecera fija en la parte superior; sticky con scroll -->
+            <div class="header-inner">
+                <!-- Contenedor interior del header con ancho máximo y padding -->
+
+                <div class="header-brand">
+                    <!-- Grupo izquierdo: logo + nombre del foro -->
+                    <button class="hamburger" id="hamburgerBtn" aria-label="Menú" aria-expanded="false">
+                        <!-- Botón hamburguesa para abrir menú en móvil -->
+                        <i data-lucide="menu"></i>
+                        <!-- Ícono de tres líneas (hamburguesa) -->
+                    </button>
+                    <a class="logo" href="#" id="logoLink">
+                        <!-- Enlace del logo que lleva a inicio -->
+                        <div class="logo-icon">
+                            <!-- Ícono cuadrado del logo con N estilizada -->
+                            <span>N</span>
+                            <!-- Letra N del logo -->
+                        </div>
+                        <span class="logo-text">Nexo<strong>Foro</strong></span>
+                        <!-- Nombre del foro: "Nexo" normal + "Foro" en negrita -->
+                    </a>
+                </div>
+                <!-- Fin header-brand -->
+                <!-- BARRA DE BÚSQUEDA funcional -->
+                <div class="search-bar" role="search">
+                    <!-- Contenedor de la barra de búsqueda; role="search" para accesibilidad -->
+                    <i data-lucide="search" class="search-icon"></i>
+                    <!-- Ícono de lupa dentro del campo de búsqueda -->
+                    <input class="search-input"
+                           type="search"
+                           id="searchInput"
+                           placeholder="Buscar hilos, temas, usuarios..."
+                           autocomplete="off"
+                           aria-label="Buscar en el foro">
+                    <!-- Campo de búsqueda real; autocomplete off para evitar sugerencias del navegador -->
+                    <button class="search-btn" id="searchBtn" aria-label="Ejecutar búsqueda">
+                        <!-- Botón que dispara la búsqueda al hacer clic -->
+                        <i data-lucide="corner-down-left"></i>
+                        <!-- Ícono de Enter/retorno para indicar que ejecuta la búsqueda -->
+                    </button>
+                </div>
+                <!-- Fin search-bar -->
+
+                <div class="header-actions">
+                    <!-- Grupo derecho: acciones del usuario (notificaciones, nuevo post, avatar) -->
+
+                    <button class="icon-btn" id="notificationsBtn" aria-label="Notificaciones">
+                        <!-- Botón de notificaciones con badge de conteo -->
+                        <i data-lucide="bell"></i>
+                        <!-- Ícono de campana -->
+                        <span class="badge" id="notifBadge">2</span>
+                        <!-- Badge rojo con número de notificaciones no leídas -->
+                    </button>
+
+                    <button class="btn btn--primary btn--new-post" id="openNewPost">
+                        <!-- Botón principal para abrir el modal de nueva publicación -->
+                        <i data-lucide="plus"></i>
+                        <!-- Ícono más -->
+                        <span class="btn-label">Publicar</span>
+                        <!-- Texto del botón (se oculta en móvil pequeño) -->
+                    </button>
+
+                    <button class="avatar-btn" id="myProfileBtn" aria-label="Mi perfil">
+                        <!-- Botón de avatar del usuario actual que abre el perfil -->
+                        <div class="avatar avatar--header">TU</div>
+                        <!-- Avatar con iniciales del usuario actual -->
+                    </button>
+                </div>
+                <!-- Fin header-actions -->
+            </div>
+            <!-- Fin header-inner -->
+        </header>
+        <!-- Fin header -->
+        <!-- MENÚ LATERAL DE NAVEGACIÓN (sidebar izquierdo) -->
+        <nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+            <!-- Navegación principal lateral; en móvil se oculta y abre con hamburguesa -->
+
+            <div class="sidebar-section">
+                <!-- Primera sección del sidebar: navegación general -->
+                <p class="sidebar-heading">Navegación</p>
+                <!-- Título de sección del sidebar -->
+                <ul class="sidebar-nav">
+                    <!-- Lista de enlaces de navegación -->
+                    <li>
+                        <a class="sidebar-link sidebar-link--active" href="#" data-view="home">
+                            <!-- Enlace activo (inicio); data-view determina qué vista mostrar -->
+                            <i data-lucide="home"></i>
+                            <!-- Ícono del hogar -->
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="#" data-view="trending">
+                            <!-- Enlace a trending/tendencias -->
+                            <i data-lucide="trending-up"></i>
+                            <!-- Ícono de gráfica ascendente -->
+                            Tendencias
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="#" data-view="recent">
+                            <!-- Enlace a publicaciones recientes -->
+                            <i data-lucide="clock"></i>
+                            <!-- Ícono de reloj -->
+                            Recientes
+                        </a>
+                    </li>
+                    <li>
+                        <a class="sidebar-link" href="#" data-view="saved">
+                            <!-- Enlace a publicaciones guardadas -->
+                            <i data-lucide="bookmark"></i>
+                            <!-- Ícono de marcador -->
+                            Guardados
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Fin primera sección sidebar -->
+
+            <div class="sidebar-section">
+                <!-- Segunda sección: categorías del foro -->
+                <p class="sidebar-heading">Categorías</p>
+                <!-- Título de la sección de categorías -->
+                <ul class="sidebar-nav" id="categorySidebarList">
+                    <!-- Lista dinámica de categorías; se genera con JS -->
+                </ul>
+            </div>
+            <!-- Fin segunda sección sidebar -->
+
+            <div class="sidebar-section sidebar-section--bottom">
+                <!-- Tercera sección: información y versión -->
+                <div class="sidebar-info">
+                    <!-- Bloque de información del foro en el pie del sidebar -->
+                    <p class="sidebar-stat"><strong id="totalPostsStat">0</strong> publicaciones</p>
+                    <!-- Contador dinámico de total de publicaciones -->
+                    <p class="sidebar-stat"><strong>847</strong> miembros</p>
+                    <!-- Número de miembros (estático decorativo) -->
+                    <p class="sidebar-version">NexoForo v1.0</p>
+                    <!-- Versión del foro -->
+                </div>
+            </div>
+            <!-- Fin tercera sección sidebar -->
+        </nav>
+        <!-- Fin sidebar -->
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content" id="mainContent">
+            <!-- Área principal de contenido; ocupa el espacio restante del grid -->
+            <!-- SECCIÓN HERO: banner superior de bienvenida -->
+            <section class="hero">
+                <!-- Sección de encabezado visual de la página principal -->
+                <div class="hero-text">
+                    <!-- Contenedor del texto del hero -->
+                    <h1 class="hero-title">Bienvenido a <span class="hero-accent">NexoForo</span></h1>
+                    <!-- Título principal con acento de color en el nombre -->
+                    <p class="hero-subtitle">El espacio donde programadores, diseñadores y curiosos intercambian ideas y recursos.</p>
+                    <!-- Descripción breve de la comunidad -->
+                </div>
+                <div class="hero-stats">
+                    <!-- Estadísticas rápidas del foro en el hero -->
+                    <div class="hero-stat">
+                        <!-- Estadística individual: posts hoy -->
+                        <span class="hero-stat-number" id="statPostsToday">0</span>
+                        <!-- Número dinámico de posts de hoy -->
+                        <span class="hero-stat-label">posts hoy</span>
+                        <!-- Etiqueta de la estadística -->
+                    </div>
+                    <div class="hero-stat">
+                        <!-- Estadística individual: usuarios en línea -->
+                        <span class="hero-stat-number">23</span>
+                        <!-- Número estático decorativo -->
+                        <span class="hero-stat-label">en línea</span>
+                    </div>
+                    <div class="hero-stat">
+                        <!-- Estadística individual: respuestas esta semana -->
+                        <span class="hero-stat-number">156</span>
+                        <span class="hero-stat-label">respuestas esta semana</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Fin hero -->
+            <!-- BARRA DE FILTROS Y ORDENACIÓN -->
+            <div class="feed-controls">
+                <!-- Controles de filtrado y orden del feed de publicaciones -->
+                <div class="filter-tabs" role="tablist" aria-label="Filtrar publicaciones">
+                    <!-- Pestañas de filtro (Todos, Tendencias, Recientes, Guardados) -->
+                    <button class="filter-tab filter-tab--active" data-filter="all" role="tab" aria-selected="true">Todos</button>
+                    <!-- Pestaña activa por defecto: muestra todos los posts -->
+                    <button class="filter-tab" data-filter="trending" role="tab" aria-selected="false">🔥 Tendencias</button>
+                    <!-- Pestaña para posts más populares -->
+                    <button class="filter-tab" data-filter="recent" role="tab" aria-selected="false">🕐 Recientes</button>
+                    <!-- Pestaña para posts más nuevos -->
+                    <button class="filter-tab" data-filter="saved" role="tab" aria-selected="false">🔖 Guardados</button>
+                    <!-- Pestaña para posts guardados por el usuario -->
+                </div>
+                <div class="sort-controls">
+                    <!-- Controles de ordenación a la derecha -->
+                    <label class="sort-label" for="sortSelect">Ordenar por:</label>
+                    <!-- Etiqueta del selector de orden -->
+                    <select class="sort-select" id="sortSelect">
+                        <!-- Selector de criterio de ordenación -->
+                        <option value="recent">Más recientes</option>
+                        <!-- Orden por fecha descendente -->
+                        <option value="popular">Más populares</option>
+                        <!-- Orden por número de likes -->
+                        <option value="comments">Más comentados</option>
+                        <!-- Orden por número de comentarios -->
+                    </select>
+                </div>
+            </div>
+            <!-- Fin feed-controls -->
+            <!-- GRID DE PUBLICACIONES DEL FORO -->
+            <div class="posts-grid" id="postsGrid">
+                <!-- Grid dinámico de tarjetas de publicaciones; se rellena con JS -->
+                <!-- Las tarjetas se generan en app.js y se insertan aquí -->
+            </div>
+            <!-- Fin posts-grid -->
+            <!-- BOTÓN CARGAR MÁS -->
+            <div class="load-more-container">
+                <!-- Contenedor centrado del botón de paginación -->
+                <button class="btn btn--outline" id="loadMoreBtn">
+                    <!-- Botón para cargar más publicaciones (simula paginación) -->
+                    <i data-lucide="refresh-cw"></i>
+                    <!-- Ícono de recargar/actualizar -->
+                    Cargar más publicaciones
+                </button>
+            </div>
+            <!-- Fin load-more-container -->
+        </main>
+        <!-- Fin main-content -->
+        <!-- SIDEBAR DERECHO: panel de información lateral -->
+        <aside class="right-sidebar">
+            <!-- Panel derecho con contenido complementario (usuarios top, reglas, etc.) -->
+
+            <div class="widget">
+                <!-- Widget genérico: contenedor de tarjeta de información -->
+                <h3 class="widget-title">
+                    <!-- Título del widget -->
+                    <i data-lucide="users"></i>
+                    <!-- Ícono decorativo del widget -->
+                    Miembros activos
+                </h3>
+                <ul class="top-users-list" id="topUsersList">
+                    <!-- Lista de usuarios más activos; se genera dinámicamente -->
+                </ul>
+            </div>
+            <!-- Fin widget de miembros activos -->
+
+            <div class="widget">
+                <!-- Segundo widget: etiquetas populares -->
+                <h3 class="widget-title">
+                    <i data-lucide="tag"></i>
+                    <!-- Ícono de etiqueta -->
+                    Etiquetas populares
+                </h3>
+                <div class="tags-cloud" id="tagsCloud">
+                    <!-- Nube de etiquetas populares; se genera dinámicamente -->
+                </div>
+            </div>
+            <!-- Fin widget etiquetas -->
+
+            <div class="widget widget--rules">
+                <!-- Tercer widget: reglas de la comunidad -->
+                <h3 class="widget-title">
+                    <i data-lucide="shield"></i>
+                    <!-- Ícono de escudo para reglas/moderación -->
+                    Reglas de la comunidad
+                </h3>
+                <ol class="rules-list">
+                    <!-- Lista ordenada de reglas del foro -->
+                    <li class="rule-item">Sé respetuoso con todos los miembros</li>
+                    <!-- Regla 1 -->
+                    <li class="rule-item">Publica en la categoría correcta</li>
+                    <!-- Regla 2 -->
+                    <li class="rule-item">No spam ni publicidad no autorizada</li>
+                    <!-- Regla 3 -->
+                    <li class="rule-item">Cita tus fuentes cuando compartas recursos</li>
+                    <!-- Regla 4 -->
+                    <li class="rule-item">Los títulos deben ser descriptivos</li>
+                    <!-- Regla 5 -->
+                </ol>
+            </div>
+            <!-- Fin widget reglas -->
+        </aside>
+        <!-- Fin right-sidebar -->
+
+    </div>
+    <!-- Fin mainApp -->
+    <!-- TOAST SYSTEM: notificaciones flotantes temporales -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true">
+        <!-- Contenedor de toasts/alertas temporales en la esquina inferior derecha -->
+        <!-- Los toasts se insertan dinámicamente con JS -->
+    </div>
+    <!-- Fin toast-container -->
+    <!-- SCRIPT PRINCIPAL DE LA APLICACIÓN -->
+    <script src="app.js"></script>
+    <!-- Carga el archivo JavaScript de la aplicación al final del body para no bloquear el render -->
+</body>
+<!-- Fin del cuerpo -->
+
+</html>
+<!-- Fin del documento HTML -->

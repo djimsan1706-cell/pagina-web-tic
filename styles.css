@@ -1,0 +1,2149 @@
+/* ================================================================ */
+/* NEXOFORO — HOJA DE ESTILOS PRINCIPAL                            */
+/* Archivo: styles.css                                             */
+/* Diseño: paleta azul medianoche + índigo + ámbar                 */
+/* Sistema: CSS Grid + Flexbox + Custom Properties                  */
+/* ================================================================ */
+
+/* ---------------------------------------------------------------- */
+/* 1. VARIABLES GLOBALES (Custom Properties / Design Tokens)        */
+/* ---------------------------------------------------------------- */
+
+:root {
+    /* --- Paleta de colores principal --- */
+    --color-bg: #0D1B2A; /* Azul medianoche: fondo general de la app */
+    --color-surface: #1E2D3D; /* Superficie de tarjetas y paneles */
+    --color-surface-2: #253444; /* Superficie secundaria: hover de tarjetas */
+    --color-border: #2E4057; /* Color de bordes sutiles entre elementos */
+    --color-border-light: #3A5068; /* Borde más claro para inputs activos */
+    /* --- Colores de acento --- */
+    --color-primary: #4361EE; /* Índigo eléctrico: botones y enlaces principales */
+    --color-primary-h: #3451D1; /* Hover del color primario (más oscuro) */
+    --color-primary-glow: rgba(67,97,238,0.25); /* Halo de brillo del primario para sombras */
+    --color-amber: #F4A261; /* Ámbar cálido: likes, destacados, badges */
+    --color-amber-h: #E08B46; /* Hover del ámbar */
+    --color-green: #2ECC71; /* Verde: estado en línea, éxito */
+    --color-red: #E74C3C; /* Rojo: errores, alertas, badge de notificaciones */
+    /* --- Colores de texto --- */
+    --color-text: #E8EDF2; /* Texto principal: blanco cremoso para contraste */
+    --color-text-muted: #8BA0B5; /* Texto secundario/mutado: metadatos, fechas */
+    --color-text-faint: #566A7F; /* Texto muy tenue: hints, placeholders */
+    /* --- Colores de categorías (borde izquierdo de las tarjetas) --- */
+    --cat-tecnologia: #4361EE; /* Índigo para tecnología */
+    --cat-diseño: #F4A261; /* Ámbar para diseño */
+    --cat-programacion: #2ECC71; /* Verde para programación */
+    --cat-recursos: #A855F7; /* Violeta para recursos */
+    --cat-debate: #E74C3C; /* Rojo para debates */
+    --cat-general: #3BA5C0; /* Cian para general */
+    /* --- Tipografía --- */
+    --font-display: 'Space Grotesk', sans-serif; /* Fuente de display: títulos y UI */
+    --font-body: 'Inter', sans-serif; /* Fuente de cuerpo: párrafos */
+    --font-mono: 'JetBrains Mono', monospace; /* Fuente monoespaciada: etiquetas, código */
+    /* --- Escala tipográfica --- */
+    --text-xs: 0.75rem; /* 12px: hints, versión */
+    --text-sm: 0.875rem; /* 14px: metadatos, labels */
+    --text-base: 1rem; /* 16px: cuerpo principal */
+    --text-lg: 1.125rem; /* 18px: subtítulos */
+    --text-xl: 1.25rem; /* 20px: títulos de tarjeta */
+    --text-2xl: 1.5rem; /* 24px: títulos de sección */
+    --text-3xl: 2rem; /* 32px: hero title */
+    --text-4xl: 2.5rem; /* 40px: hero title en desktop */
+    /* --- Espaciado --- */
+    --space-1: 0.25rem; /* 4px */
+    --space-2: 0.5rem; /* 8px */
+    --space-3: 0.75rem; /* 12px */
+    --space-4: 1rem; /* 16px */
+    --space-5: 1.25rem; /* 20px */
+    --space-6: 1.5rem; /* 24px */
+    --space-8: 2rem; /* 32px */
+    --space-10: 2.5rem; /* 40px */
+    --space-12: 3rem; /* 48px */
+    /* --- Bordes y radios --- */
+    --radius-sm: 6px; /* Radio pequeño: inputs, badges */
+    --radius-md: 10px; /* Radio medio: tarjetas */
+    --radius-lg: 16px; /* Radio grande: modales, widgets */
+    --radius-xl: 24px; /* Radio extra grande: hero, drawers */
+    --radius-full: 9999px; /* Completamente redondo: avatares, pills */
+    /* --- Sombras --- */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); /* Sombra mínima */
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4); /* Sombra media: tarjetas */
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.5); /* Sombra grande: modales */
+    --shadow-glow: 0 0 20px var(--color-primary-glow); /* Halo índigo en focus */
+    /* --- Transiciones --- */
+    --transition-fast: 150ms ease; /* Transición rápida: hover sutil */
+    --transition-base: 250ms ease; /* Transición base: la mayoría de animaciones */
+    --transition-slow: 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transición lenta suave */
+    /* --- Layout: alturas fijas --- */
+    --header-height: 64px; /* Altura del header sticky */
+    --sidebar-width: 240px; /* Ancho del sidebar izquierdo */
+    --rsidebar-width: 280px; /* Ancho del sidebar derecho */
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. RESET Y BASE GLOBAL                                           */
+/* ---------------------------------------------------------------- */
+
+*, *::before, *::after {
+    box-sizing: border-box; /* Incluye padding y border en el cálculo del ancho/alto */
+    margin: 0; /* Elimina márgenes por defecto del navegador */
+    padding: 0; /* Elimina paddings por defecto del navegador */
+}
+
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al navegar con anclas */
+    font-size: 16px; /* Base de la escala tipográfica rem */
+}
+
+body {
+    font-family: var(--font-body); /* Aplica la fuente de cuerpo a todo el documento */
+    background-color: var(--color-bg); /* Fondo oscuro de medianoche */
+    color: var(--color-text); /* Color de texto principal (crema) */
+    line-height: 1.6; /* Altura de línea cómoda para lectura */
+    min-height: 100vh; /* Al menos ocupa toda la altura de la ventana */
+    overflow-x: hidden; /* Evita scroll horizontal no deseado */
+}
+
+a {
+    color: var(--color-primary); /* Los enlaces usan el color índigo */
+    text-decoration: none; /* Sin subrayado por defecto */
+    transition: color var(--transition-fast); /* Transición suave al hacer hover */
+}
+
+    a:hover {
+        color: var(--color-primary-h); /* Hover: índigo más oscuro */
+    }
+
+img, svg {
+    display: block; /* Elimina el espacio debajo de imágenes inline */
+    max-width: 100%; /* Imágenes responsivas: nunca superan su contenedor */
+}
+
+button {
+    cursor: pointer; /* Muestra cursor de puntero en todos los botones */
+    border: none; /* Sin borde por defecto */
+    background: none; /* Sin fondo por defecto */
+    font-family: inherit; /* Hereda la fuente del padre */
+}
+
+input, select, textarea {
+    font-family: inherit; /* Los campos de formulario heredan la fuente */
+    font-size: inherit; /* Y el tamaño de fuente */
+}
+
+ul, ol {
+    list-style: none; /* Elimina los puntos/números de listas */
+}
+
+/* ---------------------------------------------------------------- */
+/* 3. SCROLLBAR PERSONALIZADA                                        */
+/* ---------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+    width: 6px; /* Ancho de la barra de scroll vertical */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg); /* Fondo de la pista del scrollbar */
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border); /* Color del "pulgar" (la parte deslizable) */
+    border-radius: var(--radius-full); /* Bordes redondeados del scrollbar */
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-border-light); /* Más claro al pasar el ratón */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 4. OVERLAY DE FONDO (para modales y drawers)                     */
+/* ---------------------------------------------------------------- */
+
+.overlay {
+    position: fixed; /* Posición fija: cubre toda la ventana */
+    inset: 0; /* Top, right, bottom, left = 0 */
+    background: rgba(0,0,0,0.6); /* Negro semitransparente al 60% */
+    z-index: 100; /* Debajo de modales (z-index más alto) pero encima del contenido */
+    opacity: 0; /* Invisible por defecto */
+    pointer-events: none; /* No intercepta clics cuando está invisible */
+    transition: opacity var(--transition-base); /* Aparece con transición suave */
+}
+
+    .overlay.is-active {
+        opacity: 1; /* Visible cuando la clase is-active está presente */
+        pointer-events: all; /* Intercepta clics para cerrar modal al hacer clic fuera */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 5. COMPONENTE: BOTONES                                            */
+/* ---------------------------------------------------------------- */
+
+.btn {
+    display: inline-flex; /* Flexbox para alinear ícono + texto */
+    align-items: center; /* Centra verticalmente ícono y texto */
+    gap: var(--space-2); /* Espacio entre ícono y texto */
+    padding: var(--space-2) var(--space-4); /* Padding vertical y horizontal */
+    border-radius: var(--radius-sm); /* Bordes ligeramente redondeados */
+    font-family: var(--font-display); /* Fuente de display para botones */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    font-weight: 600; /* Negrita para jerarquía */
+    line-height: 1; /* Sin altura de línea extra */
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    /* Transiciones para color de fondo, escala y sombra */
+    white-space: nowrap; /* Evita que el texto del botón salte de línea */
+}
+
+    .btn:hover {
+        transform: translateY(-1px); /* Sube 1px al hacer hover: efecto "levitación" */
+    }
+
+    .btn:active {
+        transform: translateY(0); /* Vuelve a su posición al hacer clic */
+    }
+
+.btn--primary {
+    background: var(--color-primary); /* Fondo índigo para el botón principal */
+    color: #fff; /* Texto blanco sobre el fondo oscuro */
+    box-shadow: 0 2px 12px var(--color-primary-glow); /* Halo sutil */
+}
+
+    .btn--primary:hover {
+        background: var(--color-primary-h); /* Hover: índigo más oscuro */
+        box-shadow: 0 4px 20px var(--color-primary-glow); /* Halo más pronunciado */
+    }
+
+.btn--ghost {
+    background: transparent; /* Sin fondo: botón fantasma */
+    color: var(--color-text-muted); /* Texto mutado */
+    border: 1px solid var(--color-border); /* Borde sutil */
+}
+
+    .btn--ghost:hover {
+        background: var(--color-surface-2); /* Fondo sutil al hacer hover */
+        color: var(--color-text); /* Texto completo al hacer hover */
+        border-color: var(--color-border-light); /* Borde más claro */
+    }
+
+.btn--outline {
+    background: transparent; /* Sin fondo */
+    color: var(--color-primary); /* Texto en índigo */
+    border: 1.5px solid var(--color-primary); /* Borde en índigo */
+}
+
+    .btn--outline:hover {
+        background: var(--color-primary-glow); /* Fondo con brillo índigo */
+        box-shadow: var(--shadow-glow); /* Halo exterior */
+    }
+
+.btn--sm {
+    padding: var(--space-1) var(--space-3); /* Botón compacto: padding reducido */
+    font-size: var(--text-xs); /* Texto más pequeño */
+}
+
+.btn--new-post {
+    padding: var(--space-2) var(--space-5); /* Padding generoso para el botón Publicar */
+}
+
+.btn-label {
+    /* Texto del botón principal: se oculta en pantallas muy pequeñas */
+}
+
+/* ---------------------------------------------------------------- */
+/* 6. COMPONENTE: BOTONES ICON (solo ícono)                         */
+/* ---------------------------------------------------------------- */
+
+.icon-btn {
+    position: relative; /* Para posicionar el badge encima */
+    display: flex; /* Flexbox para centrar el ícono */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    width: 40px; /* Tamaño cuadrado fijo */
+    height: 40px; /* Igual ancho y alto */
+    border-radius: var(--radius-md); /* Bordes redondeados */
+    color: var(--color-text-muted); /* Color mutado por defecto */
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    /* Transición para fondo y color */
+}
+
+    .icon-btn:hover {
+        background: var(--color-surface-2); /* Fondo sutil en hover */
+        color: var(--color-text); /* Texto completo */
+    }
+
+    .icon-btn svg {
+        width: 20px; /* Ancho del ícono SVG */
+        height: 20px; /* Alto del ícono SVG */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 7. COMPONENTE: BADGE (contador rojo sobre campana)               */
+/* ---------------------------------------------------------------- */
+
+.badge {
+    position: absolute; /* Se superpone sobre el botón */
+    top: 4px; /* Posición desde arriba */
+    right: 4px; /* Posición desde la derecha */
+    min-width: 18px; /* Ancho mínimo para números de un dígito */
+    height: 18px; /* Altura fija */
+    background: var(--color-red); /* Fondo rojo de alerta */
+    color: #fff; /* Texto blanco */
+    font-family: var(--font-mono); /* Mono para el número */
+    font-size: 10px; /* Tamaño muy pequeño */
+    font-weight: 600; /* Negrita */
+    border-radius: var(--radius-full); /* Completamente redondo */
+    display: flex; /* Flexbox para centrar el número */
+    align-items: center;
+    justify-content: center;
+    line-height: 1; /* Sin altura de línea extra */
+    border: 2px solid var(--color-bg); /* Borde del color de fondo: efecto "cortado" del botón */
+    animation: badge-pulse 2s infinite; /* Animación de pulso suave */
+}
+
+@keyframes badge-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    /* Estado inicial y final: tamaño normal */
+    50% {
+        transform: scale(1.15);
+    }
+    /* A mitad: ligeramente más grande */
+}
+
+/* ---------------------------------------------------------------- */
+/* 8. COMPONENTE: AVATAR                                            */
+/* ---------------------------------------------------------------- */
+
+.avatar {
+    display: flex; /* Flexbox para centrar las iniciales */
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full); /* Completamente circular */
+    font-family: var(--font-display); /* Fuente de display para las iniciales */
+    font-weight: 700; /* Negrita */
+    color: #fff; /* Texto blanco */
+    flex-shrink: 0; /* No se reduce en contenedores flex */
+    user-select: none; /* No se puede seleccionar el texto de las iniciales */
+}
+
+.avatar--header {
+    width: 36px; /* Avatar del header: tamaño mediano */
+    height: 36px;
+    font-size: var(--text-sm);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-amber));
+    /* Degradado índigo→ámbar para el avatar del usuario actual */
+}
+
+.avatar--sm {
+    width: 32px; /* Avatar pequeño para tarjetas de post */
+    height: 32px;
+    font-size: var(--text-xs);
+}
+
+.avatar--md {
+    width: 48px; /* Avatar mediano para listas de usuarios */
+    height: 48px;
+    font-size: var(--text-base);
+}
+
+.avatar--lg {
+    width: 80px; /* Avatar grande para la página de perfil */
+    height: 80px;
+    font-size: var(--text-2xl);
+}
+
+.avatar-btn {
+    border-radius: var(--radius-full); /* Botón contenedor del avatar: redondo */
+    padding: 2px; /* Espacio para el borde animado */
+    transition: box-shadow var(--transition-fast);
+}
+
+    .avatar-btn:hover {
+        box-shadow: 0 0 0 3px var(--color-primary-glow); /* Halo índigo al pasar el ratón */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 9. HEADER                                                         */
+/* ---------------------------------------------------------------- */
+
+.header {
+    position: fixed; /* Fijo en la parte superior de la pantalla */
+    top: 0; /* Pegado al borde superior */
+    left: 0; /* Desde el borde izquierdo */
+    right: 0; /* Hasta el borde derecho */
+    height: var(--header-height); /* Altura definida en las variables */
+    background: rgba(13,27,42,0.85); /* Fondo semi-transparente (glassmorphism) */
+    backdrop-filter: blur(16px); /* Desenfoque del contenido detrás: efecto cristal */
+    -webkit-backdrop-filter: blur(16px); /* Prefijo webkit para Safari */
+    border-bottom: 1px solid var(--color-border); /* Línea divisoria inferior */
+    z-index: 200; /* Por encima de todo el contenido y del overlay */
+}
+
+.header-inner {
+    display: flex; /* Flexbox horizontal para alinear elementos del header */
+    align-items: center; /* Centra verticalmente todos los hijos */
+    gap: var(--space-4); /* Espacio entre grupos del header */
+    height: 100%; /* Ocupa toda la altura del header */
+    max-width: 1400px; /* Ancho máximo del contenido del header */
+    margin: 0 auto; /* Centra horizontalmente */
+    padding: 0 var(--space-4); /* Padding horizontal */
+}
+
+.header-brand {
+    display: flex; /* Flexbox para logo + hamburguesa */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-3); /* Espacio entre hamburguesa y logo */
+    flex-shrink: 0; /* No se reduce */
+}
+
+/* ---------------------------------------------------------------- */
+/* 10. LOGO                                                          */
+/* ---------------------------------------------------------------- */
+
+.logo {
+    display: flex; /* Flexbox: ícono cuadrado + texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre ícono y texto */
+    color: var(--color-text); /* Color de texto principal */
+    text-decoration: none; /* Sin subrayado */
+}
+
+    .logo:hover {
+        color: var(--color-text); /* No cambia color en hover (ya es texto principal) */
+    }
+
+.logo-icon {
+    width: 32px; /* Cuadrado del logo */
+    height: 32px;
+    background: var(--color-primary); /* Fondo índigo */
+    border-radius: var(--radius-sm); /* Bordes redondeados */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display); /* Fuente de display para la letra */
+    font-size: var(--text-lg); /* Tamaño de la letra N */
+    font-weight: 700; /* Negrita */
+    color: #fff; /* Blanco */
+}
+
+.logo-text {
+    font-family: var(--font-display); /* Fuente de display para el nombre */
+    font-size: var(--text-lg); /* Tamaño del nombre del foro */
+    color: var(--color-text); /* Color de texto principal */
+}
+
+/* ---------------------------------------------------------------- */
+/* 11. BARRA DE BÚSQUEDA                                            */
+/* ---------------------------------------------------------------- */
+
+.search-bar {
+    position: relative; /* Para posicionar ícono y botón dentro */
+    flex: 1; /* Ocupa todo el espacio disponible entre logo y acciones */
+    max-width: 520px; /* Ancho máximo para no estirarse demasiado */
+}
+
+.search-icon {
+    position: absolute; /* Posición absoluta dentro del campo */
+    left: 14px; /* 14px desde la izquierda */
+    top: 50%; /* 50% desde arriba */
+    transform: translateY(-50%); /* Centra verticalmente */
+    color: var(--color-text-faint); /* Color tenue */
+    pointer-events: none; /* No intercepta clics: el clic va al input */
+    width: 16px; /* Tamaño del ícono de lupa */
+    height: 16px;
+}
+
+.search-input {
+    width: 100%; /* Ocupa todo el ancho del contenedor */
+    height: 40px; /* Altura fija del campo */
+    background: var(--color-surface); /* Fondo de superficie oscura */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-full); /* Completamente redondo (pill shape) */
+    color: var(--color-text); /* Color de texto de lo que se escribe */
+    font-family: var(--font-body); /* Fuente de cuerpo */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    padding: 0 80px 0 40px; /* Padding: 40px izq (ícono), 80px der (botón) */
+    outline: none; /* Quita el outline por defecto del navegador */
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    /* Transición para borde y sombra en focus */
+}
+
+    .search-input:focus {
+        border-color: var(--color-primary); /* Borde índigo al escribir */
+        box-shadow: var(--shadow-glow); /* Halo índigo exterior */
+    }
+
+    .search-input::placeholder {
+        color: var(--color-text-faint); /* Color muy tenue para el placeholder */
+    }
+
+.search-btn {
+    position: absolute; /* Posición absoluta dentro del contenedor */
+    right: 6px; /* 6px desde la derecha */
+    top: 50%; /* 50% desde arriba */
+    transform: translateY(-50%); /* Centra verticalmente */
+    background: var(--color-primary); /* Fondo índigo */
+    color: #fff; /* Ícono blanco */
+    border-radius: var(--radius-full); /* Redondo */
+    width: 28px; /* Tamaño cuadrado */
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast); /* Transición de color */
+}
+
+    .search-btn:hover {
+        background: var(--color-primary-h); /* Más oscuro en hover */
+    }
+
+    .search-btn svg {
+        width: 14px; /* Tamaño del ícono dentro del botón */
+        height: 14px;
+    }
+
+/* ---------------------------------------------------------------- */
+/* 12. ACCIONES DEL HEADER                                           */
+/* ---------------------------------------------------------------- */
+
+.header-actions {
+    display: flex; /* Flexbox horizontal para los botones del header */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre botones */
+    margin-left: auto; /* Empuja al extremo derecho */
+}
+
+/* ---------------------------------------------------------------- */
+/* 13. HAMBURGUESA (menú móvil)                                      */
+/* ---------------------------------------------------------------- */
+
+.hamburger {
+    display: none; /* Oculto en desktop */
+    align-items: center;
+    justify-content: center;
+    width: 36px; /* Tamaño cuadrado */
+    height: 36px;
+    border-radius: var(--radius-sm); /* Bordes redondeados */
+    color: var(--color-text-muted); /* Color mutado */
+    transition: background-color var(--transition-fast);
+}
+
+    .hamburger:hover {
+        background: var(--color-surface-2); /* Fondo sutil en hover */
+    }
+
+    .hamburger svg {
+        width: 20px; /* Tamaño del ícono de hamburguesa */
+        height: 20px;
+    }
+
+/* ---------------------------------------------------------------- */
+/* 14. LAYOUT PRINCIPAL: CSS Grid de 3 columnas                     */
+/* ---------------------------------------------------------------- */
+
+#mainApp {
+    display: grid; /* CSS Grid para el layout principal */
+    grid-template-columns: var(--sidebar-width) /* Columna 1: sidebar izquierdo (240px) */
+    1fr /* Columna 2: contenido principal (flexible) */
+    var(--rsidebar-width); /* Columna 3: sidebar derecho (280px) */
+    grid-template-rows: auto; /* Filas automáticas */
+    grid-template-areas:
+        "sidebar main rsidebar"; /* Nombra las áreas del grid */
+    min-height: 100vh; /* Al menos toda la altura de la ventana */
+    padding-top: var(--header-height); /* Espacio para el header fijo */
+    max-width: 1400px; /* Ancho máximo del layout */
+    margin: 0 auto; /* Centra el grid horizontalmente */
+}
+
+/* ---------------------------------------------------------------- */
+/* 15. SIDEBAR IZQUIERDO                                            */
+/* ---------------------------------------------------------------- */
+
+.sidebar {
+    grid-area: sidebar; /* Ocupa el área 'sidebar' del grid */
+    position: sticky; /* Pegajoso al hacer scroll */
+    top: var(--header-height); /* Se queda justo debajo del header */
+    height: calc(100vh - var(--header-height)); /* Altura: viewport menos el header */
+    overflow-y: auto; /* Scroll interno si el contenido es largo */
+    padding: var(--space-6) var(--space-4); /* Padding interno */
+    border-right: 1px solid var(--color-border); /* Línea divisoria derecha */
+    display: flex; /* Flexbox vertical para las secciones */
+    flex-direction: column; /* Apila las secciones verticalmente */
+    gap: var(--space-6); /* Espacio entre secciones del sidebar */
+}
+
+.sidebar-heading {
+    font-family: var(--font-mono); /* Fuente mono para las cabeceras de sección */
+    font-size: var(--text-xs); /* Muy pequeño */
+    font-weight: 500; /* Semibold */
+    color: var(--color-text-faint); /* Color muy tenue */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.1em; /* Espaciado extra entre letras */
+    margin-bottom: var(--space-2); /* Espacio inferior */
+}
+
+.sidebar-nav {
+    display: flex; /* Flexbox vertical para los enlaces */
+    flex-direction: column; /* Apila los enlaces */
+    gap: var(--space-1); /* Pequeño espacio entre enlaces */
+}
+
+.sidebar-link {
+    display: flex; /* Flexbox: ícono + texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-3); /* Espacio entre ícono y texto */
+    padding: var(--space-2) var(--space-3); /* Padding interno */
+    border-radius: var(--radius-sm); /* Bordes redondeados */
+    color: var(--color-text-muted); /* Color mutado por defecto */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    font-weight: 500; /* Semibold */
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    /* Transición de fondo y color */
+    text-decoration: none; /* Sin subrayado */
+}
+
+    .sidebar-link:hover,
+    .sidebar-link--active {
+        background: var(--color-surface); /* Fondo de superficie en hover/activo */
+        color: var(--color-text); /* Texto completo */
+    }
+
+.sidebar-link--active {
+    color: var(--color-primary) !important; /* Activo: color índigo */
+    background: rgba(67,97,238,0.12) !important; /* Fondo tintado en índigo */
+}
+
+.sidebar-link svg {
+    width: 16px; /* Tamaño de los íconos del sidebar */
+    height: 16px;
+    flex-shrink: 0; /* No se reduce */
+}
+
+.sidebar-cat-dot {
+    width: 8px; /* Punto de color de categoría */
+    height: 8px;
+    border-radius: var(--radius-full); /* Redondo */
+    flex-shrink: 0; /* No se reduce */
+}
+
+.sidebar-section--bottom {
+    margin-top: auto; /* Empuja esta sección al fondo del sidebar */
+}
+
+.sidebar-info {
+    padding: var(--space-3); /* Padding interno */
+    background: var(--color-surface); /* Fondo de superficie */
+    border-radius: var(--radius-md); /* Bordes redondeados */
+    border: 1px solid var(--color-border); /* Borde sutil */
+}
+
+.sidebar-stat {
+    font-size: var(--text-xs); /* Texto muy pequeño */
+    color: var(--color-text-muted); /* Color mutado */
+    line-height: 1.8; /* Altura de línea cómoda */
+}
+
+    .sidebar-stat strong {
+        color: var(--color-text); /* El número en texto completo */
+        font-family: var(--font-mono); /* Monoespaciado para los números */
+    }
+
+.sidebar-version {
+    font-size: var(--text-xs); /* Tamaño mínimo */
+    color: var(--color-text-faint); /* Casi invisible */
+    font-family: var(--font-mono); /* Monoespaciado */
+    margin-top: var(--space-2); /* Espacio superior */
+}
+
+/* ---------------------------------------------------------------- */
+/* 16. CONTENIDO PRINCIPAL                                           */
+/* ---------------------------------------------------------------- */
+
+.main-content {
+    grid-area: main; /* Ocupa el área 'main' del grid */
+    padding: var(--space-6); /* Padding uniforme */
+    min-width: 0; /* Evita overflow en grid: permite que el contenido se reduzca */
+}
+
+/* ---------------------------------------------------------------- */
+/* 17. SECCIÓN HERO                                                  */
+/* ---------------------------------------------------------------- */
+
+.hero {
+    display: flex; /* Flexbox horizontal: texto + estadísticas */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; /* Espacia texto a la izq y stats a la der */
+    gap: var(--space-6); /* Espacio entre texto y estadísticas */
+    padding: var(--space-8) var(--space-6); /* Padding generoso */
+    background: linear-gradient( 135deg, var(--color-surface) 0%, rgba(67,97,238,0.08) 50%, var(--color-surface) 100% );
+    /* Degradado sutil con tinte índigo al centro */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-xl); /* Bordes muy redondeados */
+    margin-bottom: var(--space-6); /* Espacio inferior */
+    position: relative; /* Para posibles pseudo-elementos */
+    overflow: hidden; /* Oculta desbordamientos del degradado */
+}
+
+    .hero::before {
+        content: ''; /* Pseudo-elemento decorativo */
+        position: absolute; /* Posición absoluta dentro del hero */
+        top: -60px; /* Desplazado hacia arriba */
+        right: -60px; /* Desplazado hacia la derecha */
+        width: 200px; /* Tamaño del círculo decorativo */
+        height: 200px;
+        background: radial-gradient(circle, var(--color-primary-glow) 0%, transparent 70%);
+        /* Círculo radial con brillo índigo */
+        pointer-events: none; /* No intercepta clics */
+    }
+
+.hero-title {
+    font-family: var(--font-display); /* Fuente de display para el título hero */
+    font-size: var(--text-3xl); /* Tamaño grande */
+    font-weight: 700; /* Negrita */
+    line-height: 1.2; /* Altura de línea compacta para títulos */
+    color: var(--color-text); /* Texto principal */
+}
+
+.hero-accent {
+    color: var(--color-primary); /* Parte del título en color índigo */
+    display: inline; /* Inline para seguir el flujo del texto */
+}
+
+.hero-subtitle {
+    font-size: var(--text-base); /* Tamaño base */
+    color: var(--color-text-muted); /* Color mutado */
+    margin-top: var(--space-2); /* Espacio superior */
+    max-width: 480px; /* Limita el ancho para legibilidad */
+    line-height: 1.7; /* Altura de línea más espaciada */
+}
+
+.hero-stats {
+    display: flex; /* Flexbox horizontal para las estadísticas */
+    gap: var(--space-6); /* Espacio entre estadísticas */
+    flex-shrink: 0; /* No se reduce */
+}
+
+.hero-stat {
+    display: flex; /* Flexbox vertical: número encima, etiqueta abajo */
+    flex-direction: column; /* Apila verticalmente */
+    align-items: center; /* Centra horizontalmente */
+    text-align: center; /* Texto centrado */
+}
+
+.hero-stat-number {
+    font-family: var(--font-mono); /* Mono para los números */
+    font-size: var(--text-2xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-primary); /* Índigo */
+    line-height: 1; /* Sin altura extra */
+}
+
+.hero-stat-label {
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    margin-top: var(--space-1); /* Pequeño espacio superior */
+    text-align: center; /* Centrado */
+}
+
+/* ---------------------------------------------------------------- */
+/* 18. CONTROLES DEL FEED (filtros y orden)                          */
+/* ---------------------------------------------------------------- */
+
+.feed-controls {
+    display: flex; /* Flexbox horizontal */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; /* Filtros a la izq, orden a la der */
+    gap: var(--space-4); /* Espacio entre grupos */
+    margin-bottom: var(--space-4); /* Espacio inferior */
+    flex-wrap: wrap; /* Se adapta a varias líneas en pantallas pequeñas */
+}
+
+.filter-tabs {
+    display: flex; /* Flexbox horizontal para las pestañas */
+    gap: var(--space-1); /* Pequeño espacio entre pestañas */
+    background: var(--color-surface); /* Fondo contenedor de pestañas */
+    padding: var(--space-1); /* Padding mínimo alrededor */
+    border-radius: var(--radius-md); /* Bordes redondeados del grupo */
+    border: 1px solid var(--color-border); /* Borde sutil */
+}
+
+.filter-tab {
+    padding: var(--space-2) var(--space-3); /* Padding de la pestaña */
+    border-radius: var(--radius-sm); /* Bordes redondeados internos */
+    font-family: var(--font-display); /* Fuente de display */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    font-weight: 500; /* Semibold */
+    color: var(--color-text-muted); /* Mutado por defecto */
+    background: transparent; /* Sin fondo por defecto */
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    /* Transición suave de fondo y color */
+    white-space: nowrap; /* Sin salto de línea */
+}
+
+    .filter-tab:hover {
+        color: var(--color-text); /* Texto completo en hover */
+        background: var(--color-surface-2); /* Fondo más oscuro */
+    }
+
+.filter-tab--active {
+    background: var(--color-primary); /* Fondo índigo cuando activa */
+    color: #fff; /* Texto blanco */
+}
+
+    .filter-tab--active:hover {
+        background: var(--color-primary-h); /* Hover de pestaña activa */
+    }
+
+.sort-controls {
+    display: flex; /* Flexbox horizontal: label + select */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre label y select */
+}
+
+.sort-label {
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    color: var(--color-text-muted); /* Color mutado */
+    white-space: nowrap; /* Sin salto de línea */
+}
+
+.sort-select {
+    background: var(--color-surface); /* Fondo de superficie */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-sm); /* Bordes redondeados */
+    color: var(--color-text); /* Texto principal */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    padding: var(--space-1) var(--space-3); /* Padding compacto */
+    outline: none; /* Sin outline por defecto */
+    cursor: pointer; /* Cursor de puntero */
+}
+
+/* ---------------------------------------------------------------- */
+/* 19. GRID DE PUBLICACIONES                                         */
+/* ---------------------------------------------------------------- */
+
+.posts-grid {
+    display: grid; /* CSS Grid para las tarjetas de posts */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    /* Auto-fill: tantas columnas como quepan; mínimo 320px, máximo 1fr */
+    gap: var(--space-4); /* Espacio entre tarjetas */
+}
+
+/* ---------------------------------------------------------------- */
+/* 20. TARJETA DE PUBLICACIÓN (post card)                           */
+/* ---------------------------------------------------------------- */
+
+.post-card {
+    background: var(--color-surface); /* Fondo de superficie oscura */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-md); /* Bordes redondeados */
+    padding: var(--space-5); /* Padding interno generoso */
+    border-left: 3px solid transparent; /* Borde izquierdo de color de categoría */
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    /* Transición para el efecto hover de la tarjeta */
+    cursor: pointer; /* Cursor de puntero: la tarjeta es clickeable */
+    display: flex; /* Flexbox vertical para organizar el contenido */
+    flex-direction: column; /* Apila los elementos verticalmente */
+    gap: var(--space-3); /* Espacio entre secciones de la tarjeta */
+    position: relative; /* Para el badge "Destacado" */
+}
+
+    .post-card:hover {
+        transform: translateY(-2px); /* Sube 2px en hover: efecto "levitación" */
+        box-shadow: var(--shadow-md); /* Sombra más pronunciada */
+        background: var(--color-surface-2); /* Fondo ligeramente más claro */
+        border-color: var(--color-border-light); /* Borde más claro */
+    }
+
+    /* Variante de borde por categoría: usa CSS variables definidas arriba */
+    .post-card[data-category="tecnologia"] {
+        border-left-color: var(--cat-tecnologia);
+    }
+
+    .post-card[data-category="diseño"] {
+        border-left-color: var(--cat-diseño);
+    }
+
+    .post-card[data-category="programacion"] {
+        border-left-color: var(--cat-programacion);
+    }
+
+    .post-card[data-category="recursos"] {
+        border-left-color: var(--cat-recursos);
+    }
+
+    .post-card[data-category="debate"] {
+        border-left-color: var(--cat-debate);
+    }
+
+    .post-card[data-category="general"] {
+        border-left-color: var(--cat-general);
+    }
+
+.post-card-header {
+    display: flex; /* Flexbox horizontal */
+    align-items: flex-start; /* Alinea al inicio (arriba) */
+    justify-content: space-between; /* Avatar+meta a la izq, badge a la der */
+    gap: var(--space-3); /* Espacio entre elementos */
+}
+
+.post-author {
+    display: flex; /* Flexbox horizontal: avatar + info */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre avatar y texto */
+}
+
+.post-author-info {
+    display: flex; /* Flexbox vertical: nombre encima de tiempo */
+    flex-direction: column; /* Apila verticalmente */
+    gap: 2px; /* Espacio mínimo entre nombre y tiempo */
+}
+
+.post-author-name {
+    font-family: var(--font-display); /* Fuente de display para el nombre */
+    font-size: var(--text-sm); /* Tamaño pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text); /* Texto principal */
+    cursor: pointer; /* Puntero: el nombre lleva al perfil */
+    transition: color var(--transition-fast);
+}
+
+    .post-author-name:hover {
+        color: var(--color-primary); /* Índigo en hover */
+    }
+
+.post-time {
+    font-family: var(--font-mono); /* Mono para el tiempo */
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+}
+
+.post-badge {
+    font-family: var(--font-mono); /* Mono para el badge */
+    font-size: 10px; /* Mínimo */
+    font-weight: 500; /* Semibold */
+    padding: 2px var(--space-2); /* Padding compacto */
+    border-radius: var(--radius-full); /* Completamente redondo */
+    white-space: nowrap; /* Sin salto de línea */
+    flex-shrink: 0; /* No se reduce */
+}
+
+.post-badge--featured {
+    background: rgba(244,162,97,0.15); /* Fondo ámbar muy tenue */
+    color: var(--color-amber); /* Texto ámbar */
+    border: 1px solid rgba(244,162,97,0.3); /* Borde ámbar sutil */
+}
+
+.post-badge--new {
+    background: rgba(67,97,238,0.15); /* Fondo índigo muy tenue */
+    color: var(--color-primary); /* Texto índigo */
+    border: 1px solid rgba(67,97,238,0.3); /* Borde índigo sutil */
+}
+
+.post-category-pill {
+    display: inline-flex; /* Inline-flex para seguir el flujo del texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-1); /* Espacio ínfimo */
+    font-family: var(--font-mono); /* Mono */
+    font-size: var(--text-xs); /* Muy pequeño */
+    font-weight: 500; /* Semibold */
+    padding: 2px var(--space-2); /* Padding compacto */
+    border-radius: var(--radius-full); /* Redondo */
+    background: var(--color-surface-2); /* Fondo de superficie */
+    color: var(--color-text-muted); /* Color mutado */
+    width: fit-content; /* Solo ocupa el espacio necesario */
+}
+
+.post-title {
+    font-family: var(--font-display); /* Fuente de display para el título */
+    font-size: var(--text-base); /* Tamaño base */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text); /* Texto principal */
+    line-height: 1.4; /* Altura de línea cómoda */
+    display: -webkit-box; /* Para el truncado con webkit */
+    -webkit-line-clamp: 2; /* Máximo 2 líneas antes de truncar */
+    -webkit-box-orient: vertical; /* Orientación vertical del box */
+    overflow: hidden; /* Oculta el desbordamiento */
+}
+
+.post-excerpt {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    line-height: 1.6; /* Altura de línea cómoda */
+    display: -webkit-box; /* Truncado multi-línea */
+    -webkit-line-clamp: 2; /* Máximo 2 líneas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-tags {
+    display: flex; /* Flexbox horizontal para las etiquetas */
+    flex-wrap: wrap; /* Se ajusta a varias líneas si no caben */
+    gap: var(--space-1); /* Pequeño espacio entre etiquetas */
+}
+
+.post-tag {
+    font-family: var(--font-mono); /* Mono para etiquetas */
+    font-size: 11px; /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    padding: 1px 6px; /* Padding mínimo */
+    background: rgba(255,255,255,0.04); /* Fondo sutilísimo */
+    border-radius: var(--radius-sm); /* Ligeramente redondeado */
+    border: 1px solid rgba(255,255,255,0.06); /* Borde casi invisible */
+}
+
+    .post-tag::before {
+        content: '#'; /* Añade # delante de cada etiqueta como hashtag */
+    }
+
+.post-footer {
+    display: flex; /* Flexbox horizontal: acciones a la izq, meta a la der */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between;
+    margin-top: auto; /* Empuja el footer al fondo de la tarjeta */
+    padding-top: var(--space-3); /* Espacio superior */
+    border-top: 1px solid var(--color-border); /* Línea divisoria superior */
+}
+
+.post-actions {
+    display: flex; /* Flexbox horizontal para los botones de acción */
+    gap: var(--space-1); /* Pequeño espacio entre botones */
+}
+
+.post-action-btn {
+    display: flex; /* Flexbox: ícono + número */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-1); /* Espacio entre ícono y número */
+    padding: var(--space-1) var(--space-2); /* Padding compacto */
+    border-radius: var(--radius-sm); /* Redondeado */
+    font-size: var(--text-xs); /* Muy pequeño */
+    font-family: var(--font-mono); /* Mono para los números */
+    color: var(--color-text-muted); /* Mutado por defecto */
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    /* Transición suave */
+}
+
+    .post-action-btn:hover {
+        background: var(--color-surface-2); /* Fondo sutil */
+        transform: scale(1.05); /* Ligeramente más grande */
+    }
+
+    .post-action-btn svg {
+        width: 14px; /* Tamaño del ícono dentro del botón de acción */
+        height: 14px;
+    }
+
+    .post-action-btn.is-liked {
+        color: var(--color-amber); /* Ámbar cuando el post está dado like */
+    }
+
+        .post-action-btn.is-liked svg {
+            fill: var(--color-amber); /* Rellena el corazón de ámbar */
+        }
+
+    .post-action-btn.is-saved {
+        color: var(--color-primary); /* Índigo cuando el post está guardado */
+    }
+
+        .post-action-btn.is-saved svg {
+            fill: var(--color-primary); /* Rellena el marcador de índigo */
+        }
+
+.post-views {
+    font-family: var(--font-mono); /* Mono para el contador de vistas */
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    display: flex; /* Flexbox: ícono + número */
+    align-items: center;
+    gap: var(--space-1);
+}
+
+    .post-views svg {
+        width: 12px; /* Ícono de ojo muy pequeño */
+        height: 12px;
+    }
+
+/* ---------------------------------------------------------------- */
+/* 21. CARGAR MÁS                                                   */
+/* ---------------------------------------------------------------- */
+
+.load-more-container {
+    display: flex; /* Flexbox para centrar el botón */
+    justify-content: center; /* Centra horizontalmente */
+    margin-top: var(--space-8); /* Espacio superior */
+    margin-bottom: var(--space-4); /* Espacio inferior */
+}
+
+/* ---------------------------------------------------------------- */
+/* 22. SIDEBAR DERECHO                                               */
+/* ---------------------------------------------------------------- */
+
+.right-sidebar {
+    grid-area: rsidebar; /* Ocupa el área 'rsidebar' del grid */
+    position: sticky; /* Pegajoso al hacer scroll */
+    top: var(--header-height); /* Justo debajo del header */
+    height: calc(100vh - var(--header-height)); /* Altura restante */
+    overflow-y: auto; /* Scroll interno */
+    padding: var(--space-6) var(--space-4); /* Padding interno */
+    border-left: 1px solid var(--color-border); /* Línea divisoria izquierda */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila los widgets */
+    gap: var(--space-5); /* Espacio entre widgets */
+}
+
+/* ---------------------------------------------------------------- */
+/* 23. WIDGET                                                        */
+/* ---------------------------------------------------------------- */
+
+.widget {
+    background: var(--color-surface); /* Fondo de superficie */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-md); /* Bordes redondeados */
+    padding: var(--space-4); /* Padding interno */
+}
+
+.widget-title {
+    display: flex; /* Flexbox: ícono + texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre ícono y texto */
+    font-family: var(--font-display); /* Fuente de display */
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text-muted); /* Mutado */
+    margin-bottom: var(--space-3); /* Espacio inferior */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.05em; /* Espaciado extra */
+}
+
+    .widget-title svg {
+        width: 14px; /* Tamaño del ícono del título del widget */
+        height: 14px;
+    }
+
+/* ---------------------------------------------------------------- */
+/* 24. LISTA DE USUARIOS TOP                                         */
+/* ---------------------------------------------------------------- */
+
+.top-users-list {
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila los usuarios */
+    gap: var(--space-2); /* Espacio entre usuarios */
+}
+
+.top-user-item {
+    display: flex; /* Flexbox: avatar + info + puntos */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio entre elementos */
+    cursor: pointer; /* Puntero: lleva al perfil */
+    padding: var(--space-1); /* Padding mínimo */
+    border-radius: var(--radius-sm); /* Redondeado */
+    transition: background-color var(--transition-fast);
+}
+
+    .top-user-item:hover {
+        background: var(--color-surface-2); /* Fondo sutil en hover */
+    }
+
+.top-user-name {
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 500; /* Semibold */
+    color: var(--color-text); /* Texto principal */
+    flex: 1; /* Ocupa el espacio disponible */
+}
+
+.top-user-points {
+    font-family: var(--font-mono); /* Mono para los puntos */
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-amber); /* Ámbar para los puntos */
+    font-weight: 600; /* Semibold */
+}
+
+/* ---------------------------------------------------------------- */
+/* 25. NUBE DE ETIQUETAS                                             */
+/* ---------------------------------------------------------------- */
+
+.tags-cloud {
+    display: flex; /* Flexbox horizontal */
+    flex-wrap: wrap; /* Se adapta a múltiples líneas */
+    gap: var(--space-2); /* Espacio entre etiquetas */
+}
+
+.tag-pill {
+    font-family: var(--font-mono); /* Mono */
+    font-size: var(--text-xs); /* Muy pequeño */
+    padding: var(--space-1) var(--space-2); /* Padding compacto */
+    background: rgba(67,97,238,0.1); /* Fondo índigo muy tenue */
+    color: var(--color-primary); /* Texto índigo */
+    border: 1px solid rgba(67,97,238,0.2); /* Borde índigo sutil */
+    border-radius: var(--radius-full); /* Completamente redondo */
+    cursor: pointer; /* Puntero: lleva a búsqueda por etiqueta */
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    /* Transición de fondo y escala */
+}
+
+    .tag-pill::before {
+        content: '#'; /* Hashtag delante de cada etiqueta */
+    }
+
+    .tag-pill:hover {
+        background: rgba(67,97,238,0.2); /* Más opaco en hover */
+        transform: scale(1.05); /* Ligeramente más grande */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 26. LISTA DE REGLAS                                               */
+/* ---------------------------------------------------------------- */
+
+.rules-list {
+    list-style: decimal; /* Lista numerada */
+    list-style-position: inside; /* Números dentro del flujo del texto */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila las reglas */
+    gap: var(--space-2); /* Espacio entre reglas */
+}
+
+.rule-item {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    line-height: 1.5; /* Altura de línea cómoda */
+    padding-left: var(--space-2); /* Indent sutil */
+}
+
+/* ---------------------------------------------------------------- */
+/* 27. DRAWER DE NOTIFICACIONES                                      */
+/* ---------------------------------------------------------------- */
+
+.notifications-drawer {
+    position: fixed; /* Fijo: siempre visible al abrirse */
+    top: 0; /* Desde arriba */
+    right: 0; /* Pegado a la derecha */
+    width: 360px; /* Ancho del drawer */
+    height: 100vh; /* Toda la altura de la ventana */
+    background: var(--color-surface); /* Fondo de superficie */
+    border-left: 1px solid var(--color-border); /* Borde izquierdo */
+    z-index: 300; /* Por encima del overlay */
+    transform: translateX(100%); /* Oculto: desplazado 100% a la derecha */
+    transition: transform var(--transition-slow); /* Animación de deslizamiento */
+    overflow-y: auto; /* Scroll interno */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila header y lista */
+}
+
+    .notifications-drawer.is-open {
+        transform: translateX(0); /* Visible: posición normal */
+    }
+
+.drawer-header {
+    display: flex; /* Flexbox: título + botón cerrar */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between; /* Separa título y botón */
+    padding: var(--space-5); /* Padding generoso */
+    border-bottom: 1px solid var(--color-border); /* Línea inferior */
+    position: sticky; /* Cabecera sticky del drawer */
+    top: 0; /* Fija al tope */
+    background: var(--color-surface); /* Mismo fondo para que tape el scroll */
+}
+
+.drawer-title {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-lg); /* Tamaño mediano */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text); /* Texto principal */
+}
+
+.drawer-close {
+    display: flex; /* Flexbox para centrar el ícono */
+    align-items: center;
+    justify-content: center;
+    width: 32px; /* Botón cuadrado */
+    height: 32px;
+    border-radius: var(--radius-sm); /* Redondeado */
+    color: var(--color-text-muted); /* Mutado */
+    transition: background-color var(--transition-fast);
+}
+
+    .drawer-close:hover {
+        background: var(--color-surface-2); /* Fondo sutil */
+        color: var(--color-text); /* Texto completo */
+    }
+
+    .drawer-close svg {
+        width: 16px; /* Tamaño del ícono de cierre */
+        height: 16px;
+    }
+
+.notifications-list {
+    padding: var(--space-4); /* Padding de la lista */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila las notificaciones */
+    gap: var(--space-1); /* Pequeño espacio */
+}
+
+.notification-item {
+    display: flex; /* Flexbox horizontal: avatar + texto */
+    gap: var(--space-3); /* Espacio entre avatar y texto */
+    padding: var(--space-3); /* Padding interno */
+    border-radius: var(--radius-md); /* Redondeado */
+    transition: background-color var(--transition-fast);
+}
+
+    .notification-item:hover {
+        background: var(--color-surface-2); /* Fondo sutil */
+    }
+
+.notification-item--unread {
+    background: rgba(67,97,238,0.06); /* Fondo muy tintado para no leídas */
+    border-left: 2px solid var(--color-primary); /* Borde izquierdo índigo */
+}
+
+.notification-avatar {
+    width: 36px; /* Avatar cuadrado */
+    height: 36px;
+    border-radius: var(--radius-full); /* Redondo */
+    display: flex; /* Flexbox para centrar iniciales */
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display); /* Display para iniciales */
+    font-size: var(--text-xs); /* Muy pequeño */
+    font-weight: 700; /* Negrita */
+    color: #fff; /* Blanco */
+    flex-shrink: 0; /* No se reduce */
+}
+
+/* Colores de los avatares de notificación */
+.notification-avatar--blue {
+    background: var(--color-primary);
+}
+/* Índigo */
+.notification-avatar--amber {
+    background: var(--color-amber);
+}
+/* Ámbar */
+.notification-avatar--green {
+    background: var(--color-green);
+}
+/* Verde */
+
+.notification-body {
+    flex: 1; /* Ocupa el espacio disponible */
+    min-width: 0; /* Permite que el texto se trunque */
+}
+
+.notification-text {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    line-height: 1.5; /* Altura de línea cómoda */
+}
+
+    .notification-text strong {
+        color: var(--color-text); /* El nombre del usuario en texto completo */
+        font-weight: 600; /* Semibold */
+    }
+
+    .notification-text em {
+        color: var(--color-primary); /* El nombre del hilo en índigo */
+        font-style: normal; /* Sin cursiva real */
+    }
+
+.notification-time {
+    display: block; /* Bloque para forzar nueva línea */
+    font-family: var(--font-mono); /* Mono */
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    margin-top: var(--space-1); /* Pequeño espacio superior */
+}
+
+/* ---------------------------------------------------------------- */
+/* 28. MODAL                                                         */
+/* ---------------------------------------------------------------- */
+
+.modal-backdrop {
+    position: fixed; /* Fijo: cubre toda la ventana */
+    inset: 0; /* Top, right, bottom, left = 0 */
+    display: flex; /* Flexbox para centrar el modal */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    z-index: 400; /* Máxima prioridad de apilamiento */
+    background: rgba(0,0,0,0.7); /* Fondo oscuro semitransparente */
+    padding: var(--space-4); /* Padding para que el modal no toque los bordes */
+    opacity: 0; /* Invisible por defecto */
+    pointer-events: none; /* No intercepta clics */
+    transition: opacity var(--transition-base); /* Aparece con transición */
+}
+
+    .modal-backdrop.is-open {
+        opacity: 1; /* Visible cuando está abierto */
+        pointer-events: all; /* Intercepta clics */
+    }
+
+.modal {
+    background: var(--color-surface); /* Fondo de superficie del modal */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-lg); /* Bordes muy redondeados */
+    width: 100%; /* Ancho completo */
+    max-width: 560px; /* Ancho máximo del modal estándar */
+    max-height: 90vh; /* Alto máximo: 90% de la ventana */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila header, body, footer */
+    box-shadow: var(--shadow-lg); /* Sombra pronunciada */
+    transform: scale(0.95) translateY(10px); /* Estado inicial: pequeño y desplazado */
+    transition: transform var(--transition-base); /* Animación de apertura */
+    overflow: hidden; /* Oculta desbordamientos */
+}
+
+.modal-backdrop.is-open .modal {
+    transform: scale(1) translateY(0); /* Tamaño y posición normales al abrirse */
+}
+
+.modal--wide {
+    max-width: 720px; /* Modal más ancho para ver hilos */
+}
+
+.modal-header {
+    display: flex; /* Flexbox: título + botón cerrar */
+    align-items: center; /* Centra verticalmente */
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6); /* Padding generoso */
+    border-bottom: 1px solid var(--color-border); /* Línea inferior */
+    flex-shrink: 0; /* No se comprime */
+}
+
+.modal-title {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-text); /* Texto principal */
+}
+
+.modal-close {
+    display: flex; /* Flexbox para centrar el ícono */
+    align-items: center;
+    justify-content: center;
+    width: 32px; /* Cuadrado */
+    height: 32px;
+    border-radius: var(--radius-sm); /* Redondeado */
+    color: var(--color-text-muted); /* Mutado */
+    transition: background-color var(--transition-fast);
+}
+
+    .modal-close:hover {
+        background: var(--color-surface-2); /* Fondo sutil */
+        color: var(--color-text); /* Texto completo */
+    }
+
+    .modal-close svg {
+        width: 16px; /* Tamaño del ícono X */
+        height: 16px;
+    }
+
+.modal-body {
+    flex: 1; /* Ocupa el espacio disponible */
+    overflow-y: auto; /* Scroll interno si el contenido es largo */
+    padding: var(--space-6); /* Padding interno */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila los grupos del formulario */
+    gap: var(--space-4); /* Espacio entre grupos */
+}
+
+.modal-footer {
+    display: flex; /* Flexbox horizontal */
+    align-items: center; /* Centra verticalmente */
+    justify-content: flex-end; /* Botones a la derecha */
+    gap: var(--space-3); /* Espacio entre botones */
+    padding: var(--space-4) var(--space-6); /* Padding */
+    border-top: 1px solid var(--color-border); /* Línea superior */
+    flex-shrink: 0; /* No se comprime */
+}
+
+/* ---------------------------------------------------------------- */
+/* 29. FORMULARIO                                                    */
+/* ---------------------------------------------------------------- */
+
+.form-group {
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Label encima del input */
+    gap: var(--space-2); /* Espacio entre label e input */
+}
+
+.form-label {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text-muted); /* Mutado */
+}
+
+.form-hint {
+    font-weight: 400; /* Normal (no negrita) */
+    color: var(--color-text-faint); /* Casi invisible */
+    font-family: var(--font-body); /* Fuente de cuerpo */
+}
+
+.form-input {
+    width: 100%; /* Ancho completo */
+    background: var(--color-bg); /* Fondo más oscuro que la superficie */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-sm); /* Redondeado */
+    color: var(--color-text); /* Texto principal */
+    font-size: var(--text-sm); /* Pequeño */
+    padding: var(--space-3) var(--space-4); /* Padding cómodo */
+    outline: none; /* Sin outline por defecto */
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    /* Transición para foco */
+}
+
+    .form-input:focus {
+        border-color: var(--color-primary); /* Borde índigo al hacer foco */
+        box-shadow: var(--shadow-glow); /* Halo exterior índigo */
+    }
+
+    .form-input::placeholder {
+        color: var(--color-text-faint); /* Placeholder casi invisible */
+    }
+
+.form-select {
+    cursor: pointer; /* Puntero para el select */
+    appearance: none; /* Quita el estilo nativo del select */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238BA0B5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    /* Flecha personalizada como background-image (SVG inline) */
+    background-repeat: no-repeat; /* No repite la flecha */
+    background-position: right 12px center; /* Posición de la flecha */
+    padding-right: 40px; /* Espacio para la flecha */
+}
+
+.form-textarea {
+    resize: vertical; /* Solo permite redimensionar verticalmente */
+    min-height: 120px; /* Altura mínima del textarea */
+    font-family: var(--font-body); /* Fuente de cuerpo para el textarea */
+    line-height: 1.6; /* Altura de línea cómoda para escribir */
+}
+
+/* ---------------------------------------------------------------- */
+/* 30. ZONA DE DROP DE ARCHIVOS                                      */
+/* ---------------------------------------------------------------- */
+
+.file-drop-zone {
+    display: flex; /* Flexbox vertical para centrar el contenido */
+    flex-direction: column; /* Apila ícono, texto, hint */
+    align-items: center; /* Centra horizontalmente */
+    gap: var(--space-2); /* Espacio entre elementos */
+    padding: var(--space-8); /* Padding generoso */
+    border: 2px dashed var(--color-border); /* Borde discontinuo */
+    border-radius: var(--radius-md); /* Redondeado */
+    cursor: pointer; /* Puntero: clic para seleccionar */
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    /* Transición de borde y fondo */
+    position: relative; /* Para el input oculto absoluto dentro */
+}
+
+    .file-drop-zone:hover {
+        border-color: var(--color-primary); /* Borde índigo en hover */
+        background: rgba(67,97,238,0.04); /* Fondo tintado muy leve */
+    }
+
+    .file-drop-zone svg {
+        width: 32px; /* Ícono de subida grande */
+        height: 32px;
+        color: var(--color-text-faint); /* Color casi invisible */
+    }
+
+.file-drop-text {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    text-align: center; /* Centrado */
+}
+
+.file-drop-link {
+    color: var(--color-primary); /* "haz clic" en índigo */
+    font-weight: 500; /* Semibold */
+}
+
+.file-drop-hint {
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    text-align: center; /* Centrado */
+}
+
+.file-input-hidden {
+    position: absolute; /* Posición absoluta para cubrir toda la zona */
+    inset: 0; /* Top, right, bottom, left = 0 */
+    opacity: 0; /* Completamente invisible */
+    cursor: pointer; /* Pero clickeable */
+}
+
+/* ---------------------------------------------------------------- */
+/* 31. COMPOSITOR DE COMENTARIO                                      */
+/* ---------------------------------------------------------------- */
+
+.comment-compose {
+    display: flex; /* Flexbox horizontal: input + botón */
+    gap: var(--space-2); /* Espacio entre input y botón */
+    width: 100%; /* Ancho completo */
+}
+
+    .comment-compose .form-input {
+        flex: 1; /* El input ocupa todo el espacio disponible */
+    }
+
+/* ---------------------------------------------------------------- */
+/* 32. CUERPO DEL MODAL DE HILO                                     */
+/* ---------------------------------------------------------------- */
+
+.thread-content {
+    /* Estilos para el contenido del hilo en el modal */
+}
+
+.thread-original-post {
+    padding: var(--space-4); /* Padding interno */
+    background: var(--color-bg); /* Fondo más oscuro */
+    border-radius: var(--radius-md); /* Redondeado */
+    margin-bottom: var(--space-6); /* Espacio inferior */
+    border-left: 3px solid var(--color-primary); /* Borde índigo como marca */
+}
+
+.thread-post-meta {
+    display: flex; /* Flexbox: avatar + info */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-3); /* Espacio */
+    margin-bottom: var(--space-3); /* Espacio inferior */
+}
+
+.thread-post-body {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text); /* Texto principal */
+    line-height: 1.7; /* Altura de línea amplia */
+}
+
+.thread-comments-title {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text-faint); /* Casi invisible */
+    text-transform: uppercase; /* Mayúsculas */
+    letter-spacing: 0.08em; /* Espaciado extra */
+    margin-bottom: var(--space-3); /* Espacio inferior */
+}
+
+.comment-item {
+    display: flex; /* Flexbox: avatar + burbuja de comentario */
+    gap: var(--space-3); /* Espacio entre avatar y texto */
+    margin-bottom: var(--space-3); /* Espacio entre comentarios */
+}
+
+.comment-bubble {
+    flex: 1; /* Ocupa el espacio disponible */
+    background: var(--color-surface-2); /* Fondo ligeramente más claro */
+    border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+    /* Radio asimétrico: esquina superior izq sin radio para parecer burbuja */
+    padding: var(--space-3) var(--space-4); /* Padding interno */
+}
+
+.comment-author {
+    font-family: var(--font-display); /* Display para el nombre */
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-primary); /* Índigo */
+    margin-bottom: var(--space-1); /* Espacio inferior */
+}
+
+.comment-text {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text); /* Texto principal */
+    line-height: 1.6; /* Cómodo */
+}
+
+.comment-time {
+    font-family: var(--font-mono); /* Mono */
+    font-size: 10px; /* Mínimo */
+    color: var(--color-text-faint); /* Casi invisible */
+    margin-top: var(--space-1); /* Espacio superior */
+    display: block; /* Bloque */
+}
+
+/* ---------------------------------------------------------------- */
+/* 33. VISTAS DE SUBPÁGINAS (categoría, perfil, búsqueda)           */
+/* ---------------------------------------------------------------- */
+
+.page-view {
+    position: fixed; /* Fijo: cubre toda la pantalla */
+    inset: 0; /* Top, right, bottom, left = 0 */
+    background: var(--color-bg); /* Fondo oscuro de la app */
+    z-index: 150; /* Por encima del contenido, debajo del header */
+    transform: translateX(100%); /* Oculto: desplazado a la derecha */
+    transition: transform var(--transition-slow); /* Animación de entrada */
+    overflow-y: auto; /* Scroll de la subpágina */
+    padding-top: var(--header-height); /* Espacio para el header fijo */
+}
+
+    .page-view.is-open {
+        transform: translateX(0); /* Visible: posición normal */
+    }
+
+.page-view-inner {
+    max-width: 900px; /* Ancho máximo del contenido */
+    margin: 0 auto; /* Centra horizontalmente */
+    padding: var(--space-8) var(--space-6); /* Padding generoso */
+}
+
+.back-btn {
+    display: inline-flex; /* Inline-flex: ícono + texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-2); /* Espacio */
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-sm); /* Pequeño */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text-muted); /* Mutado */
+    padding: var(--space-2) var(--space-4); /* Padding */
+    border-radius: var(--radius-sm); /* Redondeado */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    margin-bottom: var(--space-6); /* Espacio inferior */
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+    /* Transición */
+}
+
+    .back-btn:hover {
+        background: var(--color-surface); /* Fondo de superficie */
+        color: var(--color-text); /* Texto completo */
+    }
+
+    .back-btn svg {
+        width: 16px; /* Tamaño de la flecha */
+        height: 16px;
+    }
+
+/* ---------------------------------------------------------------- */
+/* 34. HERO DE CATEGORÍA                                            */
+/* ---------------------------------------------------------------- */
+
+.category-hero {
+    display: flex; /* Flexbox: ícono + info */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-4); /* Espacio */
+    padding: var(--space-6); /* Padding generoso */
+    background: var(--color-surface); /* Fondo de superficie */
+    border-radius: var(--radius-lg); /* Muy redondeado */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    margin-bottom: var(--space-6); /* Espacio inferior */
+}
+
+.category-hero-icon {
+    font-size: 2.5rem; /* Emoji de categoría muy grande */
+    line-height: 1; /* Sin altura extra */
+}
+
+.category-hero-name {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-2xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-text); /* Texto principal */
+}
+
+.category-hero-count {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    margin-top: var(--space-1); /* Espacio superior */
+}
+
+.section-subtitle {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-text); /* Texto principal */
+    margin-bottom: var(--space-4); /* Espacio inferior */
+}
+
+/* ---------------------------------------------------------------- */
+/* 35. TARJETA DE PERFIL                                            */
+/* ---------------------------------------------------------------- */
+
+.profile-card {
+    background: var(--color-surface); /* Fondo de superficie */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-lg); /* Muy redondeado */
+    padding: var(--space-8); /* Padding generoso */
+    display: flex; /* Flexbox: avatar + info */
+    gap: var(--space-6); /* Espacio */
+    align-items: center; /* Centra verticalmente */
+    margin-bottom: var(--space-6); /* Espacio inferior */
+}
+
+.profile-info {
+    flex: 1; /* Ocupa el espacio disponible */
+}
+
+.profile-name {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-2xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-text); /* Texto principal */
+    margin-bottom: var(--space-1); /* Espacio inferior */
+}
+
+.profile-bio {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    margin-bottom: var(--space-3); /* Espacio inferior */
+}
+
+.profile-stats {
+    display: flex; /* Flexbox horizontal */
+    gap: var(--space-6); /* Espacio entre estadísticas */
+}
+
+.profile-stat {
+    text-align: center; /* Centrado */
+}
+
+.profile-stat-number {
+    font-family: var(--font-mono); /* Mono */
+    font-size: var(--text-xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-primary); /* Índigo */
+    display: block; /* Bloque para nueva línea */
+}
+
+.profile-stat-label {
+    font-size: var(--text-xs); /* Muy pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+}
+
+/* ---------------------------------------------------------------- */
+/* 36. CABECERA DE RESULTADOS DE BÚSQUEDA                           */
+/* ---------------------------------------------------------------- */
+
+.search-results-header {
+    margin-bottom: var(--space-6); /* Espacio inferior */
+}
+
+.search-results-title {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-2xl); /* Grande */
+    font-weight: 700; /* Negrita */
+    color: var(--color-text); /* Texto principal */
+}
+
+.search-results-meta {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-muted); /* Mutado */
+    margin-top: var(--space-1); /* Espacio superior */
+}
+
+.search-results-query {
+    color: var(--color-primary); /* La query en índigo */
+    font-weight: 600; /* Semibold */
+}
+
+/* ---------------------------------------------------------------- */
+/* 37. ESTADO VACÍO                                                  */
+/* ---------------------------------------------------------------- */
+
+.empty-state {
+    grid-column: 1 / -1; /* Ocupa todas las columnas del grid */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila ícono, título, texto */
+    align-items: center; /* Centra horizontalmente */
+    justify-content: center; /* Centra verticalmente */
+    padding: var(--space-12); /* Padding muy generoso */
+    text-align: center; /* Texto centrado */
+    gap: var(--space-3); /* Espacio entre elementos */
+}
+
+.empty-state-icon {
+    font-size: 3rem; /* Emoji grande */
+    line-height: 1; /* Sin altura extra */
+}
+
+.empty-state-title {
+    font-family: var(--font-display); /* Display */
+    font-size: var(--text-lg); /* Mediano */
+    font-weight: 600; /* Semibold */
+    color: var(--color-text-muted); /* Mutado */
+}
+
+.empty-state-text {
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text-faint); /* Casi invisible */
+    max-width: 300px; /* Ancho limitado */
+    line-height: 1.6; /* Cómodo */
+}
+
+/* ---------------------------------------------------------------- */
+/* 38. SISTEMA DE TOAST                                              */
+/* ---------------------------------------------------------------- */
+
+.toast-container {
+    position: fixed; /* Fijo en la pantalla */
+    bottom: var(--space-6); /* 24px desde abajo */
+    right: var(--space-6); /* 24px desde la derecha */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila los toasts */
+    gap: var(--space-2); /* Espacio entre toasts */
+    z-index: 500; /* Máxima prioridad: encima de todo */
+    pointer-events: none; /* No intercepta clics (solo los toasts lo hacen) */
+}
+
+.toast {
+    display: flex; /* Flexbox: ícono + texto */
+    align-items: center; /* Centra verticalmente */
+    gap: var(--space-3); /* Espacio entre ícono y texto */
+    padding: var(--space-3) var(--space-5); /* Padding cómodo */
+    background: var(--color-surface-2); /* Fondo ligeramente más claro */
+    border: 1px solid var(--color-border-light); /* Borde sutil */
+    border-radius: var(--radius-md); /* Redondeado */
+    box-shadow: var(--shadow-lg); /* Sombra pronunciada */
+    font-size: var(--text-sm); /* Pequeño */
+    color: var(--color-text); /* Texto principal */
+    pointer-events: all; /* Intercepta clics en el toast */
+    max-width: 360px; /* Ancho máximo */
+    animation: toast-in 300ms ease forwards; /* Animación de entrada */
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0; /* Empieza invisible */
+        transform: translateX(20px); /* Y desplazado a la derecha */
+    }
+
+    to {
+        opacity: 1; /* Termina visible */
+        transform: translateX(0); /* En su posición normal */
+    }
+}
+
+.toast.toast-out {
+    animation: toast-out 300ms ease forwards; /* Animación de salida */
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1; /* Empieza visible */
+        transform: translateX(0); /* En su posición */
+    }
+
+    to {
+        opacity: 0; /* Termina invisible */
+        transform: translateX(20px); /* Desplazado a la derecha */
+    }
+}
+
+.toast-icon {
+    font-size: 1.1rem; /* Emoji del toast ligeramente grande */
+    line-height: 1; /* Sin altura extra */
+    flex-shrink: 0; /* No se reduce */
+}
+
+/* ---------------------------------------------------------------- */
+/* 39. ANIMACIÓN DE CARGA (skeleton) — se usa en el grid inicial    */
+/* ---------------------------------------------------------------- */
+
+.skeleton-card {
+    background: var(--color-surface); /* Fondo de superficie */
+    border: 1px solid var(--color-border); /* Borde sutil */
+    border-radius: var(--radius-md); /* Redondeado */
+    padding: var(--space-5); /* Padding interno */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Apila los elementos */
+    gap: var(--space-3); /* Espacio entre elementos */
+}
+
+.skeleton-line {
+    height: 12px; /* Altura de la línea skeleton */
+    background: linear-gradient( 90deg, var(--color-surface-2) 25%, var(--color-border) 50%, var(--color-surface-2) 75% );
+    /* Degradado horizontal que simula el brillo de carga */
+    background-size: 200% 100%; /* Doble ancho para la animación */
+    border-radius: var(--radius-sm); /* Redondeado */
+    animation: skeleton-shimmer 1.5s infinite; /* Animación de brillo */
+}
+
+.skeleton-line--short {
+    width: 40%;
+}
+/* Línea corta (título) */
+.skeleton-line--med {
+    width: 70%;
+}
+/* Línea media */
+.skeleton-line--long {
+    width: 90%;
+}
+/* Línea larga (texto) */
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    /* Brillo empieza a la derecha */
+    100% {
+        background-position: -200% 0;
+    }
+    /* Se mueve hacia la izquierda */
+}
+
+/* ---------------------------------------------------------------- */
+/* 40. UTILIDADES                                                    */
+/* ---------------------------------------------------------------- */
+
+.sr-only {
+    position: absolute; /* Fuera del flujo visual */
+    width: 1px; /* 1x1 píxel: invisible */
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0); /* Recortado a nada */
+    white-space: nowrap; /* Sin salto de línea */
+    border: 0; /* Sin borde */
+}
+/* Clase para contenido solo para lectores de pantalla (accesibilidad) */
+
+/* ---------------------------------------------------------------- */
+/* 41. RESPONSIVE — TABLET (≤1024px)                                */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    #mainApp {
+        grid-template-columns: var(--sidebar-width) 1fr;
+        /* En tablet: eliminamos el sidebar derecho */
+        grid-template-areas: "sidebar main";
+        /* Solo sidebar izquierdo y contenido principal */
+    }
+
+    .right-sidebar {
+        display: none; /* Ocultamos el sidebar derecho en tablet */
+    }
+}
+
+/* ---------------------------------------------------------------- */
+/* 42. RESPONSIVE — MÓVIL (≤768px)                                  */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    #mainApp {
+        grid-template-columns: 1fr;
+        /* En móvil: una sola columna */
+        grid-template-areas: "main";
+        /* Solo el contenido principal */
+    }
+
+    .sidebar {
+        position: fixed; /* Fijo: se superpone como drawer */
+        top: var(--header-height); /* Justo debajo del header */
+        left: 0; /* Desde el borde izquierdo */
+        width: var(--sidebar-width); /* Mismo ancho que en desktop */
+        height: calc(100vh - var(--header-height)); /* Resto de la pantalla */
+        z-index: 150; /* Por encima del contenido */
+        transform: translateX(-100%); /* Oculto: desplazado a la izquierda */
+        transition: transform var(--transition-slow); /* Animación de deslizamiento */
+        border-right: 1px solid var(--color-border);
+    }
+
+        .sidebar.is-open {
+            transform: translateX(0); /* Visible cuando se abre con hamburguesa */
+        }
+
+    .hamburger {
+        display: flex; /* Muestra el botón hamburguesa en móvil */
+    }
+
+    .hero {
+        flex-direction: column; /* En móvil: el hero se apila verticalmente */
+        text-align: center; /* Texto centrado en móvil */
+    }
+
+    .hero-stats {
+        justify-content: center; /* Estadísticas centradas en móvil */
+    }
+
+    .hero-title {
+        font-size: var(--text-2xl); /* Título más pequeño en móvil */
+    }
+
+    .feed-controls {
+        flex-direction: column; /* En móvil: filtros y orden se apilan */
+        align-items: flex-start; /* Alineados a la izquierda */
+    }
+
+    .filter-tabs {
+        width: 100%; /* Ocupa todo el ancho */
+        overflow-x: auto; /* Scroll horizontal si no caben todas las pestañas */
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr; /* En móvil: una sola columna */
+    }
+
+    .search-bar {
+        max-width: none; /* Sin límite de ancho en móvil */
+    }
+
+    .btn-label {
+        display: none; /* Oculta el texto "Publicar" en móvil pequeño */
+    }
+
+    .btn--new-post {
+        padding: var(--space-2); /* Solo el ícono: padding reducido */
+    }
+
+    .modal {
+        max-width: none; /* Sin límite de ancho */
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        /* Modal desde abajo en móvil: sin radio en la parte inferior */
+        max-height: 92vh; /* Casi toda la pantalla */
+    }
+
+    .modal-backdrop {
+        align-items: flex-end; /* Modal anclado al fondo de la pantalla */
+    }
+
+    .profile-card {
+        flex-direction: column; /* En móvil: el perfil se apila */
+        text-align: center; /* Centrado */
+    }
+
+    .profile-stats {
+        justify-content: center; /* Estadísticas centradas */
+    }
+
+    .notifications-drawer {
+        width: 100%; /* El drawer ocupa todo el ancho en móvil */
+    }
+}
+
+/* ---------------------------------------------------------------- */
+/* 43. RESPONSIVE — MÓVIL PEQUEÑO (≤480px)                          */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    .header-inner {
+        padding: 0 var(--space-3); /* Menos padding lateral */
+    }
+
+    .main-content {
+        padding: var(--space-4) var(--space-3); /* Menos padding en móvil pequeño */
+    }
+
+    .hero {
+        padding: var(--space-5) var(--space-4); /* Menos padding del hero */
+    }
+
+    .filter-tab {
+        font-size: 11px; /* Texto más pequeño en las pestañas */
+        padding: var(--space-1) var(--space-2); /* Menos padding */
+    }
+
+    .post-card {
+        padding: var(--space-4); /* Menos padding en la tarjeta */
+    }
+}
+
+/* ---------------------------------------------------------------- */
+/* 44. PREFERENCIA DE MOVIMIENTO REDUCIDO (accesibilidad)           */
+/* ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important; /* Casi sin animación */
+        animation-iteration-count: 1 !important; /* Solo una vez */
+        transition-duration: 0.01ms !important; /* Casi sin transición */
+        scroll-behavior: auto !important; /* Sin scroll suave */
+    }
+    /* Respeta la preferencia del usuario de reducir movimiento */
+}
